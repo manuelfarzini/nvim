@@ -1,105 +1,46 @@
--- TODO: make this shorter or try another baisc tree
-
-local function my_on_attach(bufnr)
-  local api = require("nvim-tree.api")
-  local function opts(desc)
-    return { desc = "nvim-tree: " .. desc, buffer = bufnr, silent = true, nowait = true }
-  end
-  api.config.mappings.default_on_attach(bufnr)
-
-  vim.keymap.del("n", "<C-]>", { buffer = bufnr })
-  vim.keymap.set("n", "<C-]>", api.tree.change_root_to_node, opts("CD"))
-  vim.keymap.set("n", "<C-[>", api.tree.change_root_to_parent, opts("Up"))
-  -- this line prevents <Esc> changing the root to parent
-  vim.keymap.set("n", "<Esc>", "<Esc>", { buffer = bufnr, nowait = true })
-  --
-  vim.keymap.set("n", "h", api.node.navigate.parent_close, opts("Up"))
-  vim.keymap.set("n", "l", api.node.open.edit, opts("Up"))
-end
-
--- TODO: should move this to options.lua?
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
-require("nvim-tree").setup({
-  disable_netrw = true,
-  hijack_netrw = true,
-  on_attach = my_on_attach,
-  update_focused_file = {
-    enable = true,
-  },
-  update_cwd = true,
-  hijack_directories = {
-    enable = true,
-    auto_open = true,
-  },
+local function on_attach(buf)
+  local api = require("nvim-tree.api")
+  api.map.on_attach.default(buf)
 
-  view = {
-    width = 30,
-    relativenumber = false,
-  },
+  local function map(key, action)
+    vim.keymap.set("n", key, action, { buffer = buf, silent = true, nowait = true })
+  end
+
+  map("<Esc>", "<Esc>")
+  map("h", api.node.navigate.parent_close)
+  map("l", api.node.open.edit)
+end
+
+require("nvim-tree").setup({
+  on_attach = on_attach,
+  sync_root_with_cwd = true,
+  update_focused_file = { enable = true },
 
   renderer = {
     add_trailing = true,
-    indent_width = 2,
     full_name = true,
     symlink_destination = false,
     root_folder_label = function() return "../" end,
-    indent_markers = {
-      enable = true,
-      icons = {
-        item = "├",
-      },
-    },
+    indent_markers = { enable = true, icons = { item = "├" } },
     icons = {
-      show = {
-        file = false,
-        folder = false,
-        git = false,
-      },
-      git_placement = "after",
-      glyphs = {
-        folder = {
-          arrow_closed = "\u{2013}", -- closed folder
-          arrow_open = "\u{00B7}", -- opened folder
-        },
-        git = {
-          unstaged = "",
-          staged = "",
-          unmerged = "",
-          renamed = "",
-          untracked = "",
-          deleted = "",
-          ignored = "",
-        },
-      },
+      show = { file = false, folder = false, git = false },
+      glyphs = { folder = { arrow_closed = "–", arrow_open = "·" } },
     },
   },
+
   actions = {
-    open_file = {
-      window_picker = {
-        enable = false,
-      },
-      quit_on_open = false,
-    },
-    file_popup = {
-      open_win_config = {
-        col = 1,
-        row = 1,
-        relative = "cursor",
-        border = "single",
-        style = "minimal",
-      },
-    },
+    open_file = { window_picker = { enable = false } },
+    file_popup = { open_win_config = { border = "single" } },
   },
+
   filters = {
     custom = { ".DS_Store" },
-    exclude = {},
-  },
-  git = {
-    ignore = false,
+    git_ignored = false,
   },
 })
 
-vim.keymap.set("n", "<leader>ee", "<Cmd>NvimTreeToggle<CR>", { desc = "Toggle file exp" }) -- toggle file explorer
-vim.keymap.set("n", "<leader>ec", "<Cmd>NvimTreeCollapse<CR>", { desc = "Collapse file exp" }) -- collapse file explorer
+vim.keymap.set("n", "<leader>ee", "<Cmd>NvimTreeToggle<CR>", { desc = "Toggle file exp" })
+vim.keymap.set("n", "<leader>ec", "<Cmd>NvimTreeCollapse<CR>", { desc = "Collapse file exp" })
