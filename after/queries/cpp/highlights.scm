@@ -63,7 +63,7 @@
     "noexce"
     "onedef"
     "req"
-    "where"
+    "with"
   )
   (#set! "priority" 128))
 
@@ -78,7 +78,7 @@
     "priv"
     "onedef"
     "persist"
-    "where"
+    "with"
     "Requires"
   )
   (#set! "priority" 128))
