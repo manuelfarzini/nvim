@@ -15,6 +15,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
       ["mojo"] = true,
     }
     if disabled[client.name] then client.server_capabilities.semanticTokensProvider = nil end
+    -- C++: no semantic tokens (buffer-local, so C keeps them)
+    if vim.bo[ev.buf].filetype == "cpp" then
+      vim.lsp.semantic_tokens.enable(false, { bufnr = ev.buf })
+    end
 
     -- Keymaps
     local opts = function(desc) return { buffer = ev.buf, silent = true, desc = desc } end
@@ -64,25 +68,32 @@ vim.lsp.config("faustlsp", {
   root_markers = { ".faustcfg.json" },
 })
 
--- clangd
-vim.lsp.config("clangd", {
-  cmd = {
-    "/opt/homebrew/opt/llvm/bin/clangd",
-    "--background-index",
-    "-j=12",
-    "--pretty",
-    "--query-driver=/opt/homebrew/opt/llvm/bin/clang++", -- /usr/bin/clang++"
-    "--header-insertion=iwyu",
-    "--completion-style=detailed",
-    "--pch-storage=memory",
-    "--compile-commands-dir=build",
-  },
-  root_markers = { ".clangd", ".git" },
-  init_options = {
-    clangdFileStatus = true,
-    usePlaceholders = true,
-    completeUnimported = true,
-  },
+-- clangd (disabled while trying clice; uncomment to switch back)
+-- vim.lsp.config("clangd", {
+--   cmd = {
+--     "/opt/homebrew/opt/llvm/bin/clangd",
+--     "--background-index",
+--     "-j=12",
+--     "--pretty",
+--     "--query-driver=/opt/homebrew/opt/llvm/bin/clang++", -- /usr/bin/clang++"
+--     "--header-insertion=iwyu",
+--     "--completion-style=detailed",
+--     "--pch-storage=memory",
+--     "--compile-commands-dir=build",
+--   },
+--   root_markers = { ".clangd", ".git" },
+--   init_options = {
+--     clangdFileStatus = true,
+--     usePlaceholders = true,
+--     completeUnimported = true,
+--   },
+-- })
+
+-- clice (C/C++ language server; it does not read .clangd)
+vim.lsp.config("clice", {
+  cmd = { "clice", "serve" },
+  -- make sure the compiler queried by clice is Homebrew's clang
+  cmd_env = { PATH = "/opt/homebrew/opt/llvm/bin:" .. vim.env.PATH },
 })
 
 -- luals
@@ -179,8 +190,7 @@ vim.lsp.config("intelephense", {
   },
 })
 
-vim.lsp.enable({ "clangd", "ols", "lua_ls", "faustlsp", "mojo", "rust_analyzer", "jdtls" })
--- "zls", "pyright", "gopls", "bashls", "matlab_ls",
--- "emmet_ls", "intelephense",
+vim.lsp.enable({ "clice", "ols", "lua_ls", "faustlsp", "mojo", "rust_analyzer", "jdtls" })
+-- "clangd", "zls", "pyright", "gopls", "bashls", "matlab_ls", "emmet_ls", "intelephense",
 
 -- stylua: ignore end

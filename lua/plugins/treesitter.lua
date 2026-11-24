@@ -33,7 +33,8 @@ ts.install({ "bash", "c", "cpp", "faust", "go", "java", "lua", "matlab", "mojo",
              "python", "rust", "toml", "vim", "yaml", "zig", })
 
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "bash", "c", "cpp", "faust", "go", "java", "lua", "matlab", "mojo", "markdown", "markdown_inline",
+  -- "cpp" is intentionally left out: no treesitter for C++
+  pattern = { "bash", "c", "faust", "go", "java", "lua", "matlab", "mojo", "markdown", "markdown_inline",
               "python", "rust", "toml", "vim", "yaml", "zig", },
   callback = function() vim.treesitter.start() end,
 })
