@@ -53,7 +53,6 @@ vim.pack.add({
   { src = "https://github.com/rcarriga/nvim-dap-ui" },
   { src = "https://github.com/nvim-neotest/nvim-nio" },
 
-  { src = "https://github.com/monkoose/neocodeium" },
 
   { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
   { src = "https://github.com/sudo-tee/opencode.nvim" },
@@ -96,5 +95,4 @@ require("plugins.fugitive")
 
 require("plugins.dap")
 
-require("plugins.neocodeium")
 require("plugins.opencode")

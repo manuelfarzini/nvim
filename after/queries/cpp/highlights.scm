@@ -54,6 +54,7 @@
 
 ((identifier) @keyword
   (#any-of? @keyword
+    "clos"
     "cons"
     "comp"
     "declt"
@@ -62,6 +63,7 @@
     "priv"
     "noexce"
     "onedef"
+    "proc"
     "req"
     "with"
   )
@@ -73,7 +75,7 @@
     "comp"
     "declt"
     "fn"
-    "func"
+    "proc"
     "glob"
     "priv"
     "onedef"

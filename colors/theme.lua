@@ -240,11 +240,6 @@ local function setup()
     FlashPromptIcon = { fg = "NONE", bg = "NONE" },
     --
 
-    --+ NeoCodeium
-    NeoCodeiumSuggestion = { fg = colors.grey3 },
-    NeoCodeiumSingleLineLabel = { fg = colors.fore, bg = colors.line },
-    NeoCodeiumLabel = { fg = colors.green2, bg = colors.back },
-    --
 
     --+ RenderMarkdown
     RenderMarkdownH1Bg = { link = "markup.heading.1.markdown" },
