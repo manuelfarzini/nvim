@@ -15,8 +15,6 @@ require("mason-lspconfig").setup({
   ensure_installed = {
     "bashls", "lua_ls", "rust_analyzer", "ols", "gopls", "zls", "matlab_ls", "pyright", "clice",
   },
-  automatic_installation = true,
-  automatic_setup = false,
 })
 
 require("mason-tool-installer").setup({

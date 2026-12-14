@@ -1,4 +1,5 @@
 local conform = require("conform")
+vim.o.formatexpr = conform.formatexpr
 
 conform.setup({
   formatters = {

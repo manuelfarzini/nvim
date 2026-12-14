@@ -1,12 +1,3 @@
----@diagnostic disable-next-line: duplicate-set-field
-function _G.set_timeoutlen(new_timeoutlen)
-  local original_timeoutlen = vim.o.timeoutlen
-  vim.o.timeoutlen = new_timeoutlen
-  vim.defer_fn(function() vim.o.timeoutlen = original_timeoutlen end, new_timeoutlen + 300)
-end
-
-function _G.insert_symbol(symbol) vim.api.nvim_put({ symbol }, "c", true, true) end
-
 local symbols = {
   ["?alpha"] = "α",
   ["?beta"] = "β",
@@ -84,10 +75,5 @@ local symbols = {
 }
 
 for key, symbol in pairs(symbols) do
-  vim.api.nvim_set_keymap(
-    "i",
-    key,
-    '<Cmd>:lua insert_symbol("' .. symbol .. '")<CR>',
-    { noremap = true, silent = true }
-  )
+  vim.keymap.set("i", key, function() vim.api.nvim_put(symbol, "c", true, true) end, { silent = true })
 end

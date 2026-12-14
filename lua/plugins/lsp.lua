@@ -5,6 +5,10 @@ local capabilities = vim.lsp.protocol.make_client_capabilities()
 local ok, cmp_lsp = pcall(require, "cmp_nvim_lsp")
 if ok then capabilities = cmp_lsp.default_capabilities(capabilities) end
 
+local function show_diagnostic(_, bufnr)
+  vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+end
+
 -- Attach Function
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("PersLspConfig", {}),
@@ -21,14 +25,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
 
     -- Keymaps
-    local opts = function(desc) return { buffer = ev.buf, silent = true, desc = desc } end
+    local opts = function(desc) return { buf = ev.buf, silent = true, desc = desc } end
     vim.keymap.set("n", "<leader>lr", "<Cmd>lsp restart<CR>", opts("Lsp restart"))
     vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts("Goto definition") )
     vim.keymap.set("n", "gD", "<Cmd>Telescope lsp_definitions<CR>", opts("Telescope lsp definitions"))
     vim.keymap.set("n", "gR", "<Cmd>Telescope lsp_references<CR>", opts("Telescope lsp references"))
     vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, opts("Open diagnostic"))
-    vim.keymap.set("n", "[d", function() vim.diagnostic.jump({ count = -1, float = true }) end, opts("Prev diagnostic"))
-    vim.keymap.set("n", "]d", function() vim.diagnostic.jump({ count = 1, float = true }) end, opts("Next diagnostic"))
+    vim.keymap.set("n", "[d", function() vim.diagnostic.jump({ count = -1, on_jump = show_diagnostic }) end, opts("Prev diagnostic"))
+    vim.keymap.set("n", "]d", function() vim.diagnostic.jump({ count = 1, on_jump = show_diagnostic }) end, opts("Next diagnostic"))
   end,
 })
 
@@ -164,7 +168,7 @@ vim.lsp.config("bashls", {
 -- matlab
 vim.lsp.config("matlab_ls", {
   filetypes = { "matlab" },
-  root_dir = function() return vim.fn.getcwd() end,
+  root_dir = function(_, on_dir) on_dir(vim.fn.getcwd()) end,
 })
 
 vim.lsp.config("emmet_ls", {

@@ -43,7 +43,7 @@ vim.pack.add({
   { src = "https://github.com/hrsh7th/cmp-path" },
   { src = "https://github.com/hrsh7th/cmp-cmdline" },
 
-  { src = "https://github.com/chrisgrieser/nvim-origami" },
+  -- { src = "https://github.com/chrisgrieser/nvim-origami" },
   -- { src = "https://github.com/kevinhwang91/promise-async" },
   -- { src = "https://github.com/kevinhwang91/nvim-ufo" },
 
@@ -88,7 +88,8 @@ require("plugins.lsp")
 require("plugins.conform")
 require("plugins.cmp")
 
-require("plugins.origami")
+require("config.folds")
+-- require("plugins.origami")
 -- require("plugins.ufo")
 
 require("plugins.fugitive")

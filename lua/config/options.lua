@@ -2,20 +2,16 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 vim.o.cmdheight = 0
-vim.opt.laststatus = 2
-vim.cmd("let g:netrw_liststyle = 3")
+vim.o.autoread = true
 vim.o.sessionoptions = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal,localoptions"
 vim.opt.completeopt = "menuone,noinsert,noselect"
-vim.g.have_nerd_font = false
 vim.lsp.log.set_level("OFF")
 --
 
 -- Miscellaneous
-vim.opt.list = false
 vim.opt.scrolloff = 8
 vim.opt.showmode = false
 vim.opt.inccommand = "split"
-vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
 --
 
 -- Visual settings
@@ -27,8 +23,6 @@ vim.opt.signcolumn = "yes"
 -- Search settings
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
-vim.opt.hlsearch = true
-vim.opt.incsearch = true
 --
 
 -- Editor
@@ -40,35 +34,21 @@ vim.o.wrapmargin = 110
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = true
-vim.opt.autoindent = true
 vim.opt.wrap = false
-vim.o.linebreak = false
-vim.opt.guicursor = ""
+--
+
 -- Language specific
-local function set_tab_size(lang, tabstop, shiftwidth)
+local function set_tab_size(filetypes, size)
   vim.api.nvim_create_autocmd("FileType", {
-    pattern = lang,
+    pattern = filetypes,
     callback = function()
-      vim.opt.tabstop = tabstop
-      vim.opt.shiftwidth = shiftwidth
+      vim.opt.tabstop = size
+      vim.opt.shiftwidth = size
     end,
   })
 end
-set_tab_size("c", 2, 2)
-set_tab_size("cpp", 4, 4)
-set_tab_size("java", 2, 2)
-set_tab_size("lua", 2, 2)
-set_tab_size("sh", 2, 2)
-set_tab_size("json", 2, 2)
-set_tab_size("zig", 4, 4)
-set_tab_size("go", 2, 2)
-set_tab_size("html", 2, 2)
-set_tab_size("css", 2, 2)
-set_tab_size("c3", 4, 4)
-set_tab_size("py", 2, 2)
-set_tab_size("scm", 2, 2)
-set_tab_size("mojo", 4, 4)
-set_tab_size("scm", 2, 2)
+set_tab_size({ "c", "java", "lua", "sh", "json", "go", "html", "css", "py", "scm" }, 2)
+set_tab_size({ "cpp", "zig", "c3", "mojo" }, 4)
 --
 
 -- Hover
@@ -89,13 +69,9 @@ vim.opt.guicursor = table.concat({
 
 -- Restore settings
 vim.opt.undofile = true
-vim.opt.undodir = vim.fn.expand("~/.config/nvim/undodir/")
+vim.opt.undodir = "~/.config/nvim/undodir/"
 vim.opt.undolevels = 400
 vim.opt.swapfile = false
---
-
--- Backspace
-vim.opt.backspace = "indent,eol,start"
 --
 
 -- Split windows
@@ -104,12 +80,7 @@ vim.opt.splitbelow = true
 --
 
 -- Timeout
-vim.opt.timeout = true
 vim.opt.timeoutlen = 300
---
-
--- Disable plugin settings
-vim.fn.sign_unplace("UfoPreviewCursorLine")
 --
 
 -- Diagnostics

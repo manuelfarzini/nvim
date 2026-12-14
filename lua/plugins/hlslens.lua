@@ -17,12 +17,7 @@ hlslens.setup({
 
     local lnum, col = unpack(posList[idx])
     if nearest then
-      local cnt = #posList
-      if indicator ~= "" then
-        text = (" %d/%d "):format(idx, cnt)
-      else
-        text = (" %d/%d "):format(idx, cnt)
-      end
+      text = (" %d/%d "):format(idx, #posList)
       chunks = { { "  " }, { text, "HlSearchLensNear" } }
     else
       text = (" %s %d "):format(indicator, idx)
@@ -32,18 +27,9 @@ hlslens.setup({
   end,
 })
 
-local kopts = { noremap = true, silent = true }
-
-vim.api.nvim_set_keymap(
-  "n",
-  "n",
-  [[<Cmd>execute('normal! ' . v:count1 . 'n')<CR><Cmd>lua require('hlslens').start()<CR>]],
-  kopts
-)
-vim.api.nvim_set_keymap("n", "*", [[*<Cmd>lua require('hlslens').start()<CR>]], kopts)
-vim.api.nvim_set_keymap("n", "#", [[#<Cmd>lua require('hlslens').start()<CR>]], kopts)
-vim.api.nvim_set_keymap("n", "g*", [[g*<Cmd>lua require('hlslens').start()<CR>]], kopts)
-vim.api.nvim_set_keymap("n", "g#", [[g#<Cmd>lua require('hlslens').start()<CR>]], kopts)
+for _, key in ipairs({ "n", "*", "#", "g*", "g#" }) do
+  vim.keymap.set("n", key, key .. "<Cmd>lua require('hlslens').start()<CR>", { silent = true })
+end
 
 -- Integration with visual-multi
 

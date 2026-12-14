@@ -1,15 +1,12 @@
 -- Miscellaneous
 vim.keymap.set("n", "U", "<C-r>", { desc = "Redo" })
 
-vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
 
 vim.keymap.set("n", "<leader>nh", ":nohl<CR>", { desc = "No highlight" })
 
 vim.keymap.set("n", "gp", "`[v`]", { desc = "Select pasted" })
 vim.keymap.set("n", "<leader><leader>a", "ggVG", { desc = "Select all" })
-
-vim.keymap.set("n", "<leader>ut", "<Cmd>Undotree<CR>", { silent = true, desc = "Undotree toggle" })
 
 -- XXX: think about this
 -- vim.keymap.set("n", "H", "<C-u>zz")
@@ -24,8 +21,8 @@ vim.keymap.set("n", "<leader>rw", [[:%s/\C\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Lef
 --
 
 -- Commandline scroll
-vim.keymap.set("c", "<M-j>", "<Down>", { noremap = true })
-vim.keymap.set("c", "<M-k>", "<Up>", { noremap = true })
+vim.keymap.set("c", "<M-j>", "<Down>")
+vim.keymap.set("c", "<M-k>", "<Up>")
 --
 
 -- Splits
@@ -50,34 +47,19 @@ vim.keymap.set("n", "qo", ":copen<CR>", { desc = "Quickfix" })
 vim.keymap.set("n", "qc", ":cclose<CR>", { desc = "Close quickfix" })
 --
 
--- Yank
-vim.keymap.set("n", "Y", "y$", { desc = "Yank to the end of line" })
+-- Clipboard: preserve the unnamed and yank registers
+local function visual_clipboard(op)
+  local reg_quote = vim.fn.getreg('"')
+  local type_quote = vim.fn.getregtype('"')
+  local reg0 = vim.fn.getreg("0")
+  local type0 = vim.fn.getregtype("0")
+  vim.cmd([[normal! "+]] .. op)
+  vim.fn.setreg('"', reg_quote, type_quote)
+  vim.fn.setreg("0", reg0, type0)
+end
 vim.keymap.set("n", "<leader>y", [["+y]], { desc = "Yank to +" })
-local function yank_to_plus__preserve_quote_and_zero_regs__visual()
-  local reg_quote = vim.fn.getreg('"')
-  local type_quote = vim.fn.getregtype('"')
-  local reg0 = vim.fn.getreg("0")
-  local type0 = vim.fn.getregtype("0")
-  vim.cmd([[normal! "+y]])
-  vim.fn.setreg('"', reg_quote, type_quote)
-  vim.fn.setreg("0", reg0, type0)
-end
-vim.keymap.set("v", "<leader>y", yank_to_plus__preserve_quote_and_zero_regs__visual, { desc = "Yank to +" })
---
-
--- Delete
-local function delete_to_plus__preserve_quote_and_zero_regs__visual()
-  local reg_quote = vim.fn.getreg('"')
-  local type_quote = vim.fn.getregtype('"')
-  local reg0 = vim.fn.getreg("0")
-  local type0 = vim.fn.getregtype("0")
-  vim.cmd([[normal! "+d]])
-  vim.fn.setreg('"', reg_quote, type_quote)
-  vim.fn.setreg("0", reg0, type0)
-end
-vim.keymap.set("v", "<leader>d", delete_to_plus__preserve_quote_and_zero_regs__visual, {
-  desc = "Delete to +",
-})
+vim.keymap.set("v", "<leader>y", function() visual_clipboard("y") end, { desc = "Yank to +" })
+vim.keymap.set("v", "<leader>d", function() visual_clipboard("d") end, { desc = "Delete to +" })
 --
 
 -- Snippets

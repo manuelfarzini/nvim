@@ -6,7 +6,7 @@ local function on_attach(buf)
   api.map.on_attach.default(buf)
 
   local function map(key, action)
-    vim.keymap.set("n", key, action, { buffer = buf, silent = true, nowait = true })
+    vim.keymap.set("n", key, action, { buf = buf, silent = true, nowait = true })
   end
 
   map("<Esc>", "<Esc>")

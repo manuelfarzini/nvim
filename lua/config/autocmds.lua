@@ -1,21 +1,14 @@
--- TODO: to be refactored
-
--- Highligh on yank
+-- Highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
   desc = "Yank highlight",
-  pattern = "*",
-  group = vim.api.nvim_create_augroup("YankHiglight", { clear = true }),
-  callback = function() vim.highlight.on_yank({
-    timeout = 40,
-    higroup = "IncSearch",
-  }) end,
+  group = vim.api.nvim_create_augroup("YankHighlight", {}),
+  callback = function() vim.hl.hl_op({ timeout = 40 }) end,
 })
 --
 
 -- Match brackets
-vim.api.nvim_create_augroup("MatchBrackets", { clear = true })
 vim.api.nvim_create_autocmd("FileType", {
-  group = "MatchBrackets",
+  group = vim.api.nvim_create_augroup("MatchBrackets", {}),
   pattern = { "cpp", "html", "xml", "java" },
   callback = function() vim.opt_local.matchpairs:append("<:>") end,
 })
@@ -23,7 +16,7 @@ vim.api.nvim_create_autocmd("FileType", {
 
 -- C++ no highlighting at all (treesitter, semantic tokens and legacy syntax)
 vim.api.nvim_create_autocmd("FileType", {
-  group = vim.api.nvim_create_augroup("CppNoHighlights", { clear = true }),
+  group = vim.api.nvim_create_augroup("CppNoHighlights", {}),
   pattern = "cpp",
   callback = function(args)
     vim.schedule(function()
