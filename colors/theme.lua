@@ -7,7 +7,7 @@ local function setup()
     fore     = "#000000",
     back     = "#f3f3f3",
     line     = "#f0f0f0",
-    sel_bg   = "#d3dbe0",
+    sel_bg   = "#bed6e6",
     vm_bg    = "#d5d5d0",
     value1   = "#81961f",
     value2   = "#81961f",
@@ -15,11 +15,11 @@ local function setup()
     keyword  = "#565656",
     path     = "#81961f",
     preproc  = "#c2c2c2",
-    macro    = "#6e4a2f",
+    macro    = "#76582c",
     comment1 = "#979797",
-    note     = "#7f96a6",
+    note     = "#8ca4b4",
     error    = "#b22f25",
-    warn     = "#dba43b",
+    warn     = "#d19626",
     dtype    = "#214cc2",
     param    = "#214cc2",
     enum     = "#81961f",
@@ -29,12 +29,12 @@ local function setup()
     grey3 = "#d6d6d6",
     grey4 = "#e6e6e6",
     --
-    green1 = "#3e5a6b",
-    green2 = "#557387",
-    green3 = "#7b95a6",
-    green4 = "#a8bcc9",
+    slate1 = "#3e5a6b",
+    slate2 = "#557387",
+    slate3 = "#7b95a6",
+    slate4 = "#a8bcc9",
     --
-    orange4 = "#dba43b",
+    orange4 = "#d19626",
   }
 
   local highlights = {
@@ -55,7 +55,7 @@ local function setup()
     LineNrAbove = { fg = colors.grey2 },
     LineNrBelow = { fg = colors.grey2 },
     Link = { fg = colors.grey1, bg = colors.back },
-    MatchParen = { fg = colors.zfore, bg = colors.green4 },
+    MatchParen = { fg = colors.zfore, bg = colors.slate4 },
     NonText = { fg = colors.value2 },
     None = { fg = "NONE", bg = "NONE" },
     Normal = { fg = colors.fore, bg = colors.back },
@@ -72,10 +72,10 @@ local function setup()
     --
 
     --+ search / selection
-    CurSearch = { fg = colors.zback, bg = colors.fore },
-    IncSearch = { fg = colors.zback, bg = colors.fore },
-    Search = { fg = colors.zfore, bg = colors.sel_bg },
-    Visual = { bg = colors.fore, fg = colors.zback },
+    CurSearch = { fg = colors.zfore, bg = colors.sel_bg },
+    IncSearch = { fg = colors.zfore, bg = colors.sel_bg },
+    Search = { fg = colors.zfore, bg = colors.grey3 },
+    Visual = { bg = colors.zfore, fg = colors.zback },
     VM_Cursor = { fg = colors.zfore, bg = colors.vm_bg },
     VM_Extend = { fg = colors.zfore, bg = colors.sel_bg },
     VM_Insert = { fg = colors.zfore, bg = colors.vm_bg },
@@ -96,7 +96,7 @@ local function setup()
     MsgSeparator = { fg = colors.grey1 },
     NormalFloat = { fg = colors.fore, bg = colors.back },
     Pmenu = { fg = colors.fore, bg = colors.line },
-    PmenuSel = { bg = colors.green4 },
+    PmenuSel = { bg = colors.slate4 },
     PmenuShadow = { bg = colors.line },
     PmenuShadowThrough = { bg = colors.line },
     PmenuThumb = { bg = colors.grey3 },
@@ -243,11 +243,11 @@ local function setup()
     ["@lsp.mod.literal.cpp"] = { link = "Boolean" },
 
     -- markup
-    ["@markup.heading.1"] = { fg = colors.green1, bold = true },
-    ["@markup.heading.2"] = { fg = colors.green1, bold = true },
-    ["@markup.heading.3"] = { fg = colors.green2, bold = true },
-    ["@markup.heading.4"] = { fg = colors.green3, bold = true },
-    ["@markup.heading.5"] = { fg = colors.green3, bold = true },
+    ["@markup.heading.1"] = { fg = colors.slate1, bold = true },
+    ["@markup.heading.2"] = { fg = colors.slate1, bold = true },
+    ["@markup.heading.3"] = { fg = colors.slate2, bold = true },
+    ["@markup.heading.4"] = { fg = colors.slate3, bold = true },
+    ["@markup.heading.5"] = { fg = colors.slate3, bold = true },
     ["@markup.raw.block"] = { fg = colors.grey1 },
     ["@markup.raw.markdown_inline"] = { fg = colors.grey1 },
     --
@@ -291,7 +291,7 @@ local function setup()
 
     --+ Mason
     MasonHeader = { bg = colors.orange4 },
-    MasonHighlightBlockBold = { fg = colors.fore, bg = colors.green4 },
+    MasonHighlightBlockBold = { fg = colors.fore, bg = colors.slate4 },
     MasonMutedBlock = { fg = colors.fore, bg = colors.grey3 },
     MasonMuted = { fg = colors.value2 },
     MasonHighlight = { fg = colors.grey1 },
