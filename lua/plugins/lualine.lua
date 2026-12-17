@@ -1,11 +1,11 @@
 local lualine = require("lualine")
 local get_mode = require("lualine.utils.mode").get_mode
 
-local fore  = "#1a1a13"
-local grey4 = "#dedecc"
-local error = "#931514"
-local warn  = "#c27070"
-local note  = "#879dad"
+local fore  = "#000000"
+local grey4 = "#e6e6e6"
+local error = "#b22f25"
+local warn  = "#dba43b"
+local note  = "#7f96a6"
 
 local function theme_mode() return {
     a = { bg = grey4, fg = fore, gui = "bold" }, b = { bg = grey4, fg = fore }, c = { bg = grey4, fg = fore },

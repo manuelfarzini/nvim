@@ -19,10 +19,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
       ["mojo"] = true,
     }
     if disabled[client.name] then client.server_capabilities.semanticTokensProvider = nil end
-    -- C++: no semantic tokens (buffer-local, so C keeps them)
-    if vim.bo[ev.buf].filetype == "cpp" then
-      vim.lsp.semantic_tokens.enable(false, { bufnr = ev.buf })
-    end
 
     -- Keymaps
     local opts = function(desc) return { buf = ev.buf, silent = true, desc = desc } end

@@ -14,20 +14,6 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 --
 
--- C++ no highlighting at all (treesitter, semantic tokens and legacy syntax)
-vim.api.nvim_create_autocmd("FileType", {
-  group = vim.api.nvim_create_augroup("CppNoHighlights", {}),
-  pattern = "cpp",
-  callback = function(args)
-    vim.schedule(function()
-      if not vim.api.nvim_buf_is_valid(args.buf) then return end
-      vim.api.nvim_buf_call(args.buf, function()
-        vim.bo.syntax = ""
-        vim.cmd("syntax clear")
-      end)
-    end)
-  end,
-})
 --
 
 -- Config for setup repository

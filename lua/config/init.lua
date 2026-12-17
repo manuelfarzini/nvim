@@ -11,7 +11,7 @@ vim.pack.add({
   { src = "https://github.com/folke/which-key.nvim" },
   { src = "https://github.com/nvim-lualine/lualine.nvim" },
   { src = "https://github.com/lukas-reineke/indent-blankline.nvim" },
-  -- { "https://github.com/uga-rosa/ccc.nvim" },
+  { src = "https://github.com/uga-rosa/ccc.nvim" },
 
   { src = "https://github.com/folke/flash.nvim" },
   { src = "https://github.com/numToStr/Comment.nvim" },
@@ -66,7 +66,7 @@ require("plugins.dressing")
 -- require("plugins.whichkey")
 require("plugins.lualine")
 require("plugins.blankline")
--- require("plugins.ccc")
+require("plugins.ccc")
 
 require("plugins.flash")
 require("plugins.comment")
