@@ -1,20 +1,5 @@
-;; extends
-
-; Include paths
-
-(preproc_include
-  path: (system_lib_string) @include.path)
-
-(preproc_include
-  path: (string_literal) @include.path)
-
-; Enhance priority over semantic tokens
-
-((storage_class_specifier) @keyword
-  (#set! priority 128))
-
-((auto) @type
-  (#set! "priority" 128))
+; Include both pairs of brackets in [[attributes]].
+(attribute_declaration) @attribute
 
 ; Qualifiers
 
@@ -22,24 +7,21 @@
   (#any-of? @qualifier
    "proposition"
   )
-  (#set! "priority" 128))
+  (#set! "priority" 125))
 
 ((type_identifier) @qualifier
   (#any-of? @qualifier
     "cast"
-    "implicit"
     "proposition" 
-    "PlainT"
   )
-  (#set! "priority" 128))
+  (#set! "priority" 125))
 
 ((identifier) @qualifier
   (#any-of? @qualifier
     "cast"
     "proposition" 
-    "Some"
   )
-  (#set! "priority" 128))
+  (#set! "priority" 125))
 
 ; Keywords
 
@@ -49,25 +31,24 @@
    "glob"
    "noexce"
   )
-  (#set! "priority" 128))
+  (#set! "priority" 125))
 
 
 ((identifier) @keyword
   (#any-of? @keyword
-    "clos"
     "cons"
     "comp"
     "declt"
     "fn"
     "glob"
-    "priv"
     "noexce"
-    "onedef"
+    "odef"
     "proc"
-    "req"
+    "sloc"
+    "tloc"
     "with"
   )
-  (#set! "priority" 128))
+  (#set! "priority" 125))
 
 ((type_identifier) @keyword
   (#any-of? @keyword
@@ -77,27 +58,22 @@
     "fn"
     "proc"
     "glob"
-    "priv"
-    "onedef"
-    "persist"
+    "odef"
     "with"
-    "Requires"
   )
-  (#set! "priority" 128))
+  (#set! "priority" 125))
 
 ((type_qualifier) @keyword
   (#any-of? @keyword
-    "priv"
-    "onedef"
+    "odef"
   )
-  (#set! "priority" 128))
+  (#set! "priority" 125))
 
 ; Constants
 
 ((identifier) @constant.special
   (#any-of? @constant.special
     "null"
-    "nil"
     "none"
   )
-  (#set! "priority" 128))
+  (#set! "priority" 125))

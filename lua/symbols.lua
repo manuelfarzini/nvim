@@ -74,6 +74,23 @@ local symbols = {
   ["?dots"] = "…",
 }
 
-for key, symbol in pairs(symbols) do
-  vim.keymap.set("i", key, function() vim.api.nvim_put(symbol, "c", true, true) end, { silent = true })
+local enabled = false
+
+function _G.symbols_on()
+  if enabled then return end
+  for key, symbol in pairs(symbols) do
+    vim.keymap.set("i", key, function() vim.api.nvim_put(symbol, "c", true, true) end, { silent = true })
+  end
+  enabled = true
 end
+
+function _G.symbols_off()
+  if not enabled then return end
+  for key in pairs(symbols) do
+    vim.keymap.del("i", key)
+  end
+  enabled = false
+end
+
+vim.api.nvim_create_user_command("SymbolsOn", symbols_on, {})
+vim.api.nvim_create_user_command("SymbolsOff", symbols_off, {})

@@ -3,7 +3,7 @@ local get_mode = require("lualine.utils.mode").get_mode
 
 local fore  = "#000000"
 local grey4 = "#e6e6e6"
-local error = "#b22f25"
+local error = "#9a3a33"
 local warn  = "#d19626"
 local note  = "#8ca4b4"
 

@@ -2,6 +2,7 @@ require("config.options")
 require("config.keymaps")
 require("config.autocmds")
 require("config.refactor")
+require("config.folds") -- Register FileType before indent-blankline reads the fold levels.
 require("plugins.visualmulti")
 
 vim.pack.add({
@@ -11,9 +12,8 @@ vim.pack.add({
   { src = "https://github.com/folke/which-key.nvim" },
   { src = "https://github.com/nvim-lualine/lualine.nvim" },
   { src = "https://github.com/lukas-reineke/indent-blankline.nvim" },
-  { src = "https://github.com/uga-rosa/ccc.nvim" },
+  -- { src = "https://github.com/uga-rosa/ccc.nvim" },
 
-  { src = "https://github.com/folke/flash.nvim" },
   { src = "https://github.com/numToStr/Comment.nvim" },
   { src = "https://github.com/kylechui/nvim-surround" },
   { src = "https://github.com/gbprod/substitute.nvim" },
@@ -52,10 +52,6 @@ vim.pack.add({
   { src = "https://github.com/mfussenegger/nvim-dap" },
   { src = "https://github.com/rcarriga/nvim-dap-ui" },
   { src = "https://github.com/nvim-neotest/nvim-nio" },
-
-
-  { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
-  { src = "https://github.com/sudo-tee/opencode.nvim" },
 })
 
 vim.cmd.colorscheme("theme")
@@ -66,9 +62,8 @@ require("plugins.dressing")
 -- require("plugins.whichkey")
 require("plugins.lualine")
 require("plugins.blankline")
-require("plugins.ccc")
+-- require("plugins.ccc")
 
-require("plugins.flash")
 require("plugins.comment")
 require("plugins.surround")
 require("plugins.substitute")
@@ -88,12 +83,9 @@ require("plugins.lsp")
 require("plugins.conform")
 require("plugins.cmp")
 
-require("config.folds")
 -- require("plugins.origami")
 -- require("plugins.ufo")
 
 require("plugins.fugitive")
 
 require("plugins.dap")
-
-require("plugins.opencode")

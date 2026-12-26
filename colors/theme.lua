@@ -14,19 +14,20 @@ local function setup()
     type     = "#565656",
     keyword  = "#565656",
     path     = "#81961f",
-    preproc  = "#c2c2c2",
-    macro    = "#76582c",
-    comment1 = "#979797",
+    preproc  = "#c5c5c5",
+    macro    = "#7a6028",
+    comment  = "#a1a1a1",
     note     = "#8ca4b4",
-    error    = "#b22f25",
+    error    = "#9a3a33",
     warn     = "#d19626",
-    dtype    = "#214cc2",
-    param    = "#214cc2",
+    dtype    = "#624f9a",
+    param    = "#624f9a",
     enum     = "#81961f",
+    inactive = "#c5c5c5",
     --
     grey1 = "#5c5c5c",
     grey2 = "#a8a8a8",
-    grey3 = "#d6d6d6",
+    grey3 = "#cecece",
     grey4 = "#e6e6e6",
     --
     slate1 = "#3e5a6b",
@@ -39,39 +40,33 @@ local function setup()
 
   local highlights = {
 
-    --+ editor
+    --+ Editor
     Background = { fg = colors.back },
     ColorColumn = { bg = colors.line },
     Conceal = { fg = colors.macro },
     CursorColumn = { bg = colors.line },
     CursorLine = { bg = colors.line },
     CursorLineNr = { fg = colors.keyword },
-    CursorLineSign = { bg = colors.line },
-    CursorLineFold = { bg = colors.line },
     Directory = { fg = colors.grey1, bold = true },
     EndOfBuffer = { fg = colors.back },
     Folded = { fg = "NONE", bg = colors.back },
+    Inactive = { fg = colors.inactive, bg = "NONE" },
     LineNr = { fg = colors.grey1 },
-    LineNrAbove = { fg = colors.grey2 },
-    LineNrBelow = { fg = colors.grey2 },
     Link = { fg = colors.grey1, bg = colors.back },
-    MatchParen = { fg = colors.zfore, bg = colors.slate4 },
+    MatchParen = { fg = colors.zfore, bg = colors.sel_bg, bold = true},
     NonText = { fg = colors.value2 },
     None = { fg = "NONE", bg = "NONE" },
     Normal = { fg = colors.fore, bg = colors.back },
     QuickFixLine = { fg = colors.value2, bg = colors.back },
-    SignColumn = { fg = colors.grey1, bg = colors.back },
     SpecialKey = { fg = colors.value2 },
     Title = { fg = colors.grey1, bg = colors.back },
     Underlined = { fg = "NONE", underline = false },
     VertSplit = { fg = colors.grey3 },
     Whitespace = { fg = colors.back },
-    WinBar = { fg = colors.fore, bg = colors.back },
-    WinBarNC = { fg = colors.grey1, bg = colors.back },
     WinSeparator = { fg = colors.grey3 },
     --
 
-    --+ search / selection
+    --+ Search / Selection
     CurSearch = { fg = colors.zfore, bg = colors.sel_bg },
     IncSearch = { fg = colors.zfore, bg = colors.sel_bg },
     Search = { fg = colors.zfore, bg = colors.grey3 },
@@ -82,11 +77,9 @@ local function setup()
     VM_Mono = { fg = colors.zfore, bg = colors.sel_bg },
     --
 
-    --+ ui
+    --+ Ui
     FloatBorder = { fg = colors.grey2 },
     FloatNormal = { fg = colors.fore, bg = colors.back },
-    FloatShadow = { bg = colors.line },
-    FloatShadowThrough = { bg = colors.line },
     FloatTitle = { link = "FloatBorder" },
     helpCommand = { fg = colors.fore, bg = colors.grey3 },
     IndentLineColor = { fg = colors.grey3 },
@@ -96,64 +89,27 @@ local function setup()
     MsgSeparator = { fg = colors.grey1 },
     NormalFloat = { fg = colors.fore, bg = colors.back },
     Pmenu = { fg = colors.fore, bg = colors.line },
-    PmenuSel = { bg = colors.slate4 },
-    PmenuShadow = { bg = colors.line },
-    PmenuShadowThrough = { bg = colors.line },
+    PmenuSel = { bg = colors.sel_bg },
     PmenuThumb = { bg = colors.grey3 },
     Question = { fg = colors.fore },
     StatusLine = { fg = colors.fore, bg = colors.back },
     StatusLineNC = { link = "StatusLine" },
-    StatusLineRemote = { fg = colors.fore, bg = colors.sel_bg },
-    TabLine = { fg = colors.grey1, bg = colors.line },
-    TabLineFill = { bg = colors.back },
-    TabLineSel = { fg = colors.fore, bg = colors.back, bold = true },
     WildMenu = { bg = colors.grey3 },
     --
 
-    --+ diagnostics
+    --+ Diagnostics
     DiagnosticError = { fg = colors.error },
     DiagnosticHint = { fg = colors.note },
     DiagnosticInfo = { fg = colors.note },
     DiagnosticOk = { fg = colors.value1 },
     DiagnosticWarn = { fg = colors.warn },
-    DiagnosticDeprecated = { sp = colors.comment1, underline = true },
-    DiagnosticUnderlineError = { undercurl = true, sp = colors.error },
-    DiagnosticUnderlineWarn = { undercurl = true, sp = colors.warn },
-    DiagnosticUnderlineInfo = { undercurl = true, sp = colors.note },
-    DiagnosticUnderlineHint = { undercurl = true, sp = colors.note },
-    DiagnosticUnderlineOk = { undercurl = true, sp = colors.value1 },
-    DiagnosticVirtualTextError = { fg = colors.error, bg = colors.line },
-    DiagnosticVirtualTextWarn = { fg = colors.warn, bg = colors.line },
-    DiagnosticVirtualTextInfo = { fg = colors.note, bg = colors.line },
-    DiagnosticVirtualTextHint = { fg = colors.note, bg = colors.line },
-    DiagnosticVirtualTextOk = { fg = colors.value1, bg = colors.line },
-    DiagnosticSignError = { fg = colors.error },
-    DiagnosticSignWarn = { fg = colors.warn },
-    DiagnosticSignInfo = { fg = colors.note },
-    DiagnosticSignHint = { fg = colors.note },
-    DiagnosticSignOk = { fg = colors.value1 },
     Error = { fg = colors.zback, bg = colors.error },
     ErrorMsg = { fg = colors.error, bg = "none" },
     WarningMsg = { fg = colors.warn, bg = "none" },
-    OkMsg = { fg = colors.value1 },
-    --
-    --+ diff / misc
-    Added = { fg = colors.value1 },
-    Changed = { fg = colors.note },
-    Removed = { fg = colors.error },
-    DiffAdd = { fg = colors.value1, bg = colors.line },
-    DiffChange = { fg = colors.note, bg = colors.line },
-    DiffDelete = { fg = colors.error, bg = colors.line },
-    DiffText = { fg = colors.fore, bg = colors.grey4 },
-    DiffTextAdd = { fg = colors.value1, bg = colors.grey4 },
-    SpellBad = { undercurl = true, sp = colors.error },
-    SpellCap = { undercurl = true, sp = colors.warn },
-    SpellLocal = { undercurl = true, sp = colors.value1 },
-    SpellRare = { undercurl = true, sp = colors.note },
     --
 
-    --+ syntax
-    Comment = { fg = colors.comment1 },
+    --+ Syntax
+    Comment = { fg = colors.comment },
     String = { fg = colors.value2 },
     Character = { fg = colors.value2 },
     Number = { fg = colors.value2 },
@@ -178,8 +134,9 @@ local function setup()
     Macro = { fg = colors.macro },
     Module = { fg = colors.fore },
     PreProc = { fg = colors.preproc },
-    Traits = { fg = colors.grey1 },
-    -- C
+    Trait = { fg = colors.grey1 },
+    Param = { fg = colors.param },
+    -- c
     cIncluded = { fg = colors.path },
     cDefine = { link = "None" },
     -- zsh
@@ -188,7 +145,7 @@ local function setup()
     zshSubstQuoted = { fg = colors.grey2 },
     --
 
-    --+ treesitter
+    --+ Treesitter
     -- common
     ["@attribute"] = { link = "Attribute" },
     ["@constant"] = { link = "Variable" },
@@ -225,24 +182,27 @@ local function setup()
     ["@constant.mojo"] = { fg = colors.fore },
     ["@enum.mojo"] = { fg = colors.enum },
     ["@dtype.mojo"] = { fg = colors.dtype },
-    -- cpp
-    ["@keyword.operator.cpp"] = { link = "Keyword" },
     --
 
     --+ Semantic
     -- common
+    ["@lsp.mod.documentation"] = { link = "Comment" },
+    ["@lsp.mod.inactive"] = { link = "Inactive" },
+    ["@lsp.mod.literal"] = { link = "Boolean" },
+    ["@lsp.type.attribute"] = { link = "PreProc" },
+    ["@lsp.type.concept"] = { link = "Trait" },
+    ["@lsp.type.header.cpp"] = { link = "String" },
     ["@lsp.type.macro"] = { link = "Macro" },
-    ["@lsp.type.namespace"] = { link = "Module" },
-    ["@lsp.type.concept"] = { link = "Traits" },
+    ["@lsp.type.directive"] = { link = "PreProc" },
+    ["@lsp.type.escape"] = { link = "String" },
+    ["@lsp.type.formatSpecifier"] = { link = "String" },
+    ["@lsp.type.primitive"] = { link = "Type" },
+    ["@lsp.typemod.keyword.inactive"] = { link = "Inactive" },
     -- c++
-    -- {} to highlight all preproc branches; dimmed color to snooze unactive ones
-    ["@lsp.type.comment.cpp"] = {}, -- { fg = colors.grey4 },
-    ["@lsp.type.operator.cpp"] = {},
-    ["@lsp.type.typeParameter.cpp"] = { fg = colors.param },
-    ["@lsp.type.templateParameter.cpp"] = { fg = colors.param },
-    ["@lsp.mod.literal.cpp"] = { link = "Boolean" },
+    ["@lsp.type.namespace.cpp"] = { link = "Module" },
+    ["@lsp.type.typeAlias.cpp"] = { link = "Type" },
 
-    -- markup
+    -- Markup
     ["@markup.heading.1"] = { fg = colors.slate1, bold = true },
     ["@markup.heading.2"] = { fg = colors.slate1, bold = true },
     ["@markup.heading.3"] = { fg = colors.slate2, bold = true },
@@ -252,34 +212,18 @@ local function setup()
     ["@markup.raw.markdown_inline"] = { fg = colors.grey1 },
     --
 
-    --+ telescope
+    --+ Telescope
     TelescopeBorder = { fg = colors.grey2 },
     TelescopeSelection = { bg = colors.line },
     TelescopeMatching = { fg = colors.value2 },
-    TelescopeResultsDiffAdd = { fg = colors.value1, bg = colors.line },
-    TelescopeResultsDiffChange = { fg = colors.note, bg = colors.line },
-    TelescopeResultsDiffDelete = { fg = colors.error, bg = colors.line },
     --
 
-    --+ nvim-tree
+    --+ Nvim-Tree
     NvimTreeFolderIcon = { link = "Directory" },
-    NvimTreeWindowPicker = { fg = colors.fore, bg = colors.sel_bg },
-    NvimTreeBookmarkHL = { sp = colors.value1 },
-    NvimTreeCopiedHL = { sp = colors.note },
-    NvimTreeCutHL = { sp = colors.error },
-    NvimTreeDiagnosticErrorFileHL = { sp = colors.error },
-    NvimTreeDiagnosticErrorFolderHL = { sp = colors.error },
-    NvimTreeDiagnosticWarnFileHL = { sp = colors.warn },
-    NvimTreeDiagnosticWarnFolderHL = { sp = colors.warn },
-    NvimTreeDiagnosticInfoFileHL = { sp = colors.note },
-    NvimTreeDiagnosticInfoFolderHL = { sp = colors.note },
-    NvimTreeDiagnosticHintFileHL = { sp = colors.note },
-    NvimTreeDiagnosticHintFolderHL = { sp = colors.note },
     --
 
     --+ Extmarks
     LspReferenceText = { fg = colors.fore, bg = colors.grey4 },
-    Todo = { fg = colors.value2, bold = true },
     TodofgNOTE = { fg = colors.note },
     TodoBgNOTE = { fg = colors.zfore, bg = colors.note, bold = true },
     TodoSignNOTE = { fg = colors.note },
@@ -291,18 +235,11 @@ local function setup()
 
     --+ Mason
     MasonHeader = { bg = colors.orange4 },
-    MasonHighlightBlockBold = { fg = colors.fore, bg = colors.slate4 },
+    MasonHighlightBlockBold = { fg = colors.fore, bg = colors.sel_bg },
     MasonMutedBlock = { fg = colors.fore, bg = colors.grey3 },
     MasonMuted = { fg = colors.value2 },
     MasonHighlight = { fg = colors.grey1 },
     --
-
-    --+ Flash
-    FlashBackdrop = { fg = colors.grey3, bg = "NONE" },
-    FlashCurrent = { fg = colors.grey1, bg = "NONE" },
-    FlashPromptIcon = { fg = "NONE", bg = "NONE" },
-    --
-
 
     --+ RenderMarkdown
     RenderMarkdownH1Bg = { link = "markup.heading.1.markdown" },
@@ -311,44 +248,11 @@ local function setup()
     RenderMarkdownH4Bg = { link = "markup.heading.4.markdown" },
     RenderMarkdownH5Bg = { link = "markup.heading.5.markdown" },
     RenderMarkdownH6Bg = { link = "markup.heading.6.markdown" },
-    RenderMarkdownSign = { fg = colors.comment1, bg = colors.back },
     --
 
-    --+ Opencode
-    OpencodeBorder = { fg = colors.grey2 },
-    OpencodeToolBorder = { fg = colors.grey3, nocombine = true },
-    OpencodeSessionTabPendingPermission = { fg = colors.warn, bg = colors.line, bold = true },
-    OpencodeSessionTabPendingQuestion = { fg = colors.note, bg = colors.line, bold = true },
-    OpencodeQueued = { fg = colors.warn, bold = true },
-    OpencodeDiffAdd = { bg = colors.vm_bg },
-    OpencodeDiffDelete = { bg = colors.sel_bg },
-    OpencodeDiffGutter = { fg = colors.grey2, bg = colors.back },
-    OpencodeDiffAddGutter = { fg = colors.value1, bg = colors.line },
-    OpencodeDiffDeleteGutter = { fg = colors.error, bg = colors.line },
-    OpencodeRevertBorder = { bg = colors.warn },
-    OpencodePermissionBorder = { fg = colors.warn, nocombine = true },
-    OpencodePermissionTitle = { fg = colors.warn },
-    OpencodeAgentPlan = { bg = colors.param, fg = colors.zback, bold = true },
-    OpencodeAgentBuild = { bg = colors.grey1, fg = colors.zback, bold = true },
-    OpencodeAgentCustom = { bg = colors.grey2, fg = colors.zback, bold = true },
-    OpencodeContextualActions = { bg = colors.grey3, fg = colors.fore, bold = true },
-    OpencodeInputLegend = { bg = colors.grey1, fg = colors.back, bold = false },
-    OpencodeGuardDenied = { fg = colors.error, bold = true },
-    OpencodeContextBar = { fg = colors.param },
-    OpencodeReference = { fg = colors.note },
-    OpencodeDialogOptionHover = { bg = colors.sel_bg, fg = colors.param },
-    OpencodeQuestionBorder = { fg = colors.grey3 },
-    OpencodeQuestionTabActive = { bg = colors.sel_bg, fg = colors.param, bold = true },
-    OpencodeQuestionTabDone = { fg = colors.value1, bold = true },
-    OpencodeQuestionTabPending = { fg = colors.comment1 },
-    OpencodeQuestionKeyHint = { fg = colors.param, bold = true },
-    OpencodeChangedLines = { bg = colors.vm_bg },
-    OpencodeBackgroundBadge = { fg = colors.grey1, bg = colors.grey4 },
-    OpencodeBackgroundBadgeFailed = { fg = colors.error, bg = colors.line },
-    --
   }
 
-  -- apply highlights
+  -- Apply highlights
   for group, opts in pairs(highlights) do
     vim.api.nvim_set_hl(0, group, opts)
   end
